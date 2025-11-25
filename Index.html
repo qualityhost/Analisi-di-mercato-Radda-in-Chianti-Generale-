@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Mercato Investitori - Radda in Chianti 2024/2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.1/chart.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1f2937;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.2s;
+        }
+        .nav-link:hover,
+        .nav-link-active {
+            color: #047857;
+        }
+        .interactive-btn {
+            transition: all 0.2s;
+        }
+        .interactive-btn-active {
+            background-color: #047857 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <h1 class="text-3xl font-bold text-gray-800">Analisi Investitore: Radda in Chianti</h1>
+            <p class="text-lg text-gray-600">Dashboard strategica 2024/2025 basata su dati di mercato.</p>
+        </div>
+    </header>
+
+    <nav class="sticky top-0 bg-white shadow-sm z-50">
+        <div classs="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center space-x-4 sm:space-x-8 py-3 overflow-x-auto">
+                <a href="#dashboard" class="nav-link text-gray-600 hover:text-emerald-700 font-semibold px-2 py-1 text-sm sm:text-base">Dashboard</a>
+                <a href="#domanda" class="nav-link text-gray-600 hover:text-emerald-700 font-semibold px-2 py-1 text-sm sm:text-base">Domanda</a>
+                <a href="#offerta" class="nav-link text-gray-600 hover:text-emerald-700 font-semibold px-2 py-1 text-sm sm:text-base">Offerta</a>
+                <a href="#strategia" class="nav-link text-gray-600 hover:text-emerald-700 font-semibold px-2 py-1 text-sm sm:text-base">Strategia</a>
+                <a href="#action-plan" class="nav-link text-gray-600 hover:text-emerald-700 font-semibold px-2 py-1 text-sm sm:text-base">Action Plan</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <section id="dashboard" class="scroll-mt-20 mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Dashboard KPI: L'Opportunità in Numeri</h2>
+            <p class="text-gray-600 mb-6">
+                Questa sezione analizza i dati di mercato (derivati da AirDNA) per fornire una panoramica immediata delle performance di Radda in Chianti. Questi KPI sono fondamentali per comprendere la redditività e la stagionalità del mercato degli affitti brevi.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white p-5 rounded-lg shadow">
+                    <h3 class="text-sm font-semibold text-gray-500 uppercase">ADR Medio (Prezzo Notte)</h3>
+                    <p class="text-3xl font-bold text-emerald-700">265 €</p>
+                    <p class="text-sm text-gray-500">Picchi di 350€+ in alta stagione</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg shadow">
+                    <h3 class="text-sm font-semibold text-gray-500 uppercase">Occupazione Media</h3>
+                    <p class="text-3xl font-bold text-emerald-700">48%</p>
+                    <p class="text-sm text-gray-500">Fortemente stagionale (75-85% in estate)</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg shadow">
+                    <h3 class="text-sm font-semibold text-gray-500 uppercase">RevPAR Medio</h3>
+                    <p class="text-3xl font-bold text-emerald-700">127 €</p>
+                    <p class="text-sm text-gray-500">Indica l'effettivo ricavo per notte disponibile</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg shadow">
+                    <h3 class="text-sm font-semibold text-gray-500 uppercase">Annunci Attivi</h3>
+                    <p class="text-3xl font-bold text-emerald-700">~180</p>
+                    <p class="text-sm text-gray-500">Dominato da "Case Intere" (85%+) </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-semibold mb-4">Stagionalità: Occupazione vs. ADR (TMM)</h3>
+                    <p class="text-sm text-gray-600 mb-4">Il grafico conferma una stagionalità estrema. L'ADR (prezzo) segue l'occupazione. La vera stagione "profittevole" si concentra da Maggio a Ottobre, con un picco assoluto a Luglio e Agosto. La bassa stagione (Nov-Mar) è molto debole.</p>
+                    <div class="chart-container h-80 md:h-96 max-h-[400px]">
+                        <canvas id="seasonalityChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-semibold mb-4">Composizione Offerta: Annunci per Tipologia</h3>
+                    <p class="text-sm text-gray-600 mb-4">I dati mostrano un mercato dominato da proprietà medio-grandi. Le ville e le case con 3+ camere da letto rappresentano il segmento principale. Questo indica una domanda forte da parte di famiglie e gruppi, e un'opportunità nel segmento lusso.</p>
+                    <div class="chart-container h-80 md:h-96 max-h-[400px]">
+                        <canvas id="propertyTypeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12">
+
+        <section id="domanda" class="scroll-mt-20 mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Analisi della Domanda: Chi Prenota e Perché</h2>
+            <p class="text-gray-600 mb-6">
+                Comprendere il target è il primo passo per una strategia di investimento di successo. Analizziamo da dove vengono i turisti, cosa cercano e quando prenotano, per definire il profilo del cliente ideale.
+            </p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-semibold mb-4">Driver di Viaggio Principali</h3>
+                    <p class="text-sm text-gray-600 mb-4">Radda in Chianti non è una destinazione "per caso". È una meta scelta. L'enogastronomia (visite in cantina) è il driver dominante, seguito dal relax (natura, piscine) e dalla cultura (borghi).</p>
+                    <div class="chart-container h-80 md:h-96 max-h-[400px]">
+                        <canvas id="motivationChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-semibold mb-4">Profilo del Visitatore</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li>
+                            <strong class="text-gray-900 block">Provenienza:</strong> Forte dominio internazionale. I mercati principali sono USA, Germania, UK, Paesi Bassi e Nord Europa. Il turista italiano è presente, ma spesso per soggiorni più brevi (weekend).
+                        </li>
+                        <li>
+                            <strong class="text-gray-900 block">Canali di Prenotazione:</strong> Le OTA (Booking.com e Airbnb/Vrbo) sono dominanti, specialmente per il mercato internazionale. Le strutture più grandi e lussuose ottengono buone prenotazioni dirette.
+                        </li>
+                        <li>
+                            <strong class="text-gray-900 block">Recensioni Medie:</strong> Generalmente molto alte (4.7+). I punti apprezzati sono la vista, la tranquillità, la piscina e l'autenticità. Le criticità comuni sono la difficoltà di accesso (strade bianche) e la mancanza di servizi immediati (supermercati, negozi).
+                        </li>
+                        <li>
+                            <strong class="text-gray-900 block">Trend Emergenti:</strong> Crescita del turismo esperienziale (cooking class, tour in e-bike), soggiorni più lunghi (7+ notti) e domanda di "workation" (lavoro da remoto) di lusso, che richiede connessioni internet perfette.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow mt-8">
+                <h3 class="text-lg font-semibold mb-4">Calendario Opportunità 2025</h3>
+                <p class="text-sm text-gray-600 mb-4">Identificare le date ad alta domanda è cruciale per una strategia di pricing dinamico. Oltre ai mesi estivi, questi eventi e festività generano picchi di richiesta.</p>
+                <ul class="divide-y divide-gray-200 text-gray-600">
+                    <li class="py-3 flex justify-between"><span>Pasqua e Lunedì dell'Angelo</span> <span class="font-semibold text-emerald-700">18-21 Aprile 2025</span></li>
+                    <li class="py-3 flex justify-between"><span>Ponte Liberazione</span> <span class="font-semibold text-emerald-700">25 Aprile 2025</span></li>
+                    <li class="py-3 flex justify-between"><span>Ponte 1° Maggio</span> <span class="font-semibold text-emerald-700">1-4 Maggio 2025</span></li>
+                    <li class="py-3 flex justify-between"><span>Radda nel Bicchiere (Evento Locale)</span> <span class="font-semibold text-emerald-700">Inizio Giugno 2025</span></li>
+                    <li class="py-3 flex justify-between"><span>Ponte 2 Giugno</span> <span class="font-semibold text-emerald-700">30 Maggio - 2 Giugno 2025</span></li>
+                    <li class="py-3 flex justify-between"><span>Ferragosto</span> <span class="font-semibold text-emerald-700">15 Agosto 2025</span></li>
+                    <li class="py-3 flex justify-between"><span>Chianti Classico Expo (Evento)</span> <span class="font-semibold text-emerald-700">Metà Settembre 2025</span></li>
+                    <li class="py-3 flex justify-between"><span>Ponte Ognissanti</span> <span class="font-semibold text-emerald-700">31 Ottobre - 2 Novembre 2025</span></li>
+                    <li class="py-3 flex justify-between"><span>Capodanno</span> <span class="font-semibold text-emerald-700">27 Dicembre - 1 Gennaio 2026</span></li>
+                </ul>
+            </div>
+        </section>
+        
+        <hr class="my-12">
+
+        <section id="offerta" class="scroll-mt-20 mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Analisi dell'Offerta e dei Competitor</h2>
+            <p class="text-gray-600 mb-6">
+                Il mercato di Radda è maturo e competitivo, focalizzato sull'extra-alberghiero di qualità. Analizziamo l'offerta esistente per identificare i benchmark di prezzo e performance, e capire come differenziarsi.
+            </p>
+
+            <div class="lg:flex lg:space-x-8">
+                <div class="lg:w-1/3 mb-6 lg:mb-0">
+                    <h3 class="text-lg font-semibold mb-4">Performance per Tipologia</h3>
+                    <p class="text-sm text-gray-600 mb-4">Seleziona una tipologia di immobile per vederne i parametri medi stimati. Questi dati sono cruciali per un business plan (acquisto, subaffitto o gestione).</p>
+                    <div class="flex flex-col space-y-3">
+                        <button id="btn-bilo" class="interactive-btn w-full text-left p-4 rounded-lg bg-white shadow border border-gray-200 text-gray-700 hover:bg-gray-50">
+                            Bilocale (1 Camera)
+                        </button>
+                        <button id="btn-trilo" class="interactive-btn w-full text-left p-4 rounded-lg bg-white shadow border border-gray-200 text-gray-700 hover:bg-gray-50">
+                            Trilocale (2 Camere)
+                        </button>
+                        <button id="btn-villa" class="interactive-btn w-full text-left p-4 rounded-lg bg-white shadow border border-gray-200 text-gray-700 hover:bg-gray-50">
+                            Villa / Quadrilocale (3+ Camere)
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="lg:w-2/3">
+                    <div class="bg-white p-6 rounded-lg shadow-lg relative">
+                        <div id="price-content">
+                            <h3 id="price-title" class="text-xl font-bold text-emerald-700 mb-3">Trilocale (2 Camere)</h3>
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <span class="block text-sm text-gray-500">ADR Medio (Stagionale)</span>
+                                    <p id="price-adr" class="text-2xl font-semibold text-gray-800">190€ - 280€</p>
+                                </div>
+                                <div>
+                                    <span class="block text-sm text-gray-500">Occupazione Media Annua</span>
+                                    <p id="price-occ" class="text-2xl font-semibold text-gray-800">~50%</p>
+                                </div>
+                            </div>
+                            <p id="price-notes" class="text-gray-600">Tipologia molto richiesta da coppie e piccole famiglie internazionali. La presenza di uno spazio esterno (giardino o terrazzo) e una piscina (anche condivisa) è un must-have che impatta direttamente sull'ADR.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow mt-8">
+                <h3 class="text-lg font-semibold mb-4">SWOT Competitor (Analisi rapida)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-600">
+                    <div>
+                        <h4 class="font-semibold text-gray-800">Punti di Forza</h4>
+                        <ul class="list-disc list-inside ml-2 mt-2 space-y-1">
+                            <li>Location uniche (viste panoramiche, casali storici).</li>
+                            <li>Alto livello di privacy.</li>
+                            <li>Forte identità territoriale e autenticità.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800">Punti di Debolezza</h4>
+                        <ul class="list-disc list-inside ml-2 mt-2 space-y-1">
+                            <li>Accessibilità (strade sterrate).</li>
+                            <li>Standard di servizio variabili (gestione non professionale).</li>
+                            <li>Spesso carenti su tecnologia (Wi-Fi, Smart TV).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12">
+
+        <section id="strategia" class="scroll-mt-20 mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Analisi Strategica: La Tua Mossa d'Ingresso</h2>
+            <p class="text-gray-600 mb-6">
+                Alla luce dei dati, definiamo la strategia d'ingresso più profittevole per un investitore. L'obiettivo non è competere sul prezzo, ma sul valore, intercettando la domanda internazionale alto-spendente.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-semibold text-emerald-700 mb-3">1. Modello di Business</h3>
+                    <p class="text-gray-600">
+                        <strong class="text-gray-900 block">Acquisto (Messa a Reddito) / Gestione (Property Mgmt):</strong> Questi sono i modelli ideali. L'acquisto richiede capitali elevati ma massimizza i ritorni. La gestione per conto terzi è ottima, data la presenza di molti proprietari di "seconde case" non ottimizzate.
+                        <br><br>
+                        <strong class="text-gray-900 block">Subaffitto (Arbitraggio):</strong> Rischioso. I canoni di locazione a lungo termine sono alti e la stagionalità estrema rende difficile coprire i costi fissi in bassa stagione.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-semibold text-emerald-700 mb-3">2. Target Profittevole</h3>
+                    <p class="text-gray-600">
+                        <strong class="text-gray-900 block">Coppie Internazionali (USA/Nord Europa):</strong> Target principale per bilocali e trilocali di lusso. Cercano esperienza, relax e servizi. Disposti a pagare un premium.
+                        <br><br>
+                        <strong class="text-gray-900 block">Famiglie (Multigenerazionali):</strong> Target chiave per ville. Prenotano con largo anticipo (6-9 mesi) e cercano soggiorni lunghi (1-2 settimane). Le "amenities" (piscina, BBQ, cucina) sono decisive.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-semibold text-emerald-700 mb-3">3. Immobili Ideali</h3>
+                    <p class="text-gray-600">
+                        <strong class="text-gray-900 block">Villa Indipendente (3+ camere):</strong> L'asset con il RevPAR più alto. La piscina privata è obbligatoria. Richiede gestione impeccabile.
+                        <br><br>
+                        <strong class="text-gray-900 block">Trilocale in Contesto Esclusivo:</strong> Appartamento (2 camere, 2 bagni) in borgo o casale ristrutturato, con accesso a piscina (anche condivisa) e vista panoramica. Ottimo equilibrio tra costo e ADR.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow md:col-span-2 lg:col-span-3">
+                    <h3 class="text-lg font-semibold text-emerald-700 mb-3">4. Punti Differenzianti (Per Emergere)</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li>
+                            <strong class="text-gray-900">Amenities Tecnologiche:</strong> Offrire ciò che i competitor trascurano. Wi-Fi Starlink (velocissimo e stabile, fondamentale per lo smart working), Smart TV con account internazionali (Netflix), sistema di self check-in avanzato.
+                        </li>
+                        <li>
+                            <strong class="text-gray-900">Servizi Esperienziali (Concierge):</strong> Non vendere solo un letto, ma un'esperienza. Offrire pacchetti (noleggio e-bike, chef privato, wine tasting con pick-up, spesa a domicilio pre-arrivo). Questo giustifica un ADR più alto e genera revenue extra (se in gestione).
+                        </li>
+                        <li>
+                            <strong class="text-gray-900">Design e Fotografia:</strong> Investire in interior design "Modern Tuscan" (non rustico e vecchio) e in un servizio fotografico professionale. La decisione d'acquisto del turista internazionale si basa al 90% sulle foto.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12">
+
+        <section id="action-plan" class="scroll-mt-20">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Action Plan: 5 Mosse Chiave</h2>
+            <p class="text-gray-600 mb-6">
+                Riassumendo l'analisi, ecco le 5 conclusioni operative per un investitore che vuole entrare con successo nel mercato di Radda in Chianti nel 2025.
+            </p>
+            
+            <ol class="space-y-5">
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-emerald-700 text-white font-bold rounded-full mr-4">1</span>
+                    <div class="bg-white p-5 rounded-lg shadow flex-1">
+                        <h3 class="text-lg font-semibold text-gray-800">Posizionamento Premium</h3>
+                        <p class="text-gray-600">Evitare la fascia media. Puntare decisamente al segmento lusso/premium, che è meno sensibile al prezzo e più resiliente. Questo significa investire in immobili di pregio (acquisto o gestione) e curare arredi e design.</p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-emerald-700 text-white font-bold rounded-full mr-4">2</span>
+                    <div class="bg-white p-5 rounded-lg shadow flex-1">
+                        <h3 class="text-lg font-semibold text-gray-800">Focus sulle "Must-Have" Amenities</h3>
+                        <p class="text-gray-600">L'investimento deve includere (o preventivare) le amenities decisive per questo target: 1. Piscina (privata o condivisa), 2. Connessione Internet Veloce (Starlink), 3. Aria Condizionata, 4. Spazio Esterno Vivibile (giardino, terrazzo con vista).</p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-emerald-700 text-white font-bold rounded-full mr-4">3</span>
+                    <div class="bg-white p-5 rounded-lg shadow flex-1">
+                        <h3 class="text-lg font-semibold text-gray-800">Strategia di Prezzo Dinamica e Soggiorni Minimi</h3>
+                        <p class="text-gray-600">Sfruttare la stagionalità. Prezzi aggressivi (alti) da Giugno a Settembre e sui ponti (vedi calendario). Impostare soggiorni minimi lunghi (7 notti, Sab-Sab) in altissima stagione per ottimizzare la gestione e alzare il RevPAR, e più brevi (3 notti) in media stagione per intercettare i weekendisti.</p>
+                    </div>
+                </li>
+                 <li class="flex items-start">
+                    <span class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-emerald-700 text-white font-bold rounded-full mr-4">4</span>
+                    <div class="bg-white p-5 rounded-lg shadow flex-1">
+                        <h3 class="text-lg font-semibold text-gray-800">Multicanalità con Focus Internazionale</h3>
+                        <p class="text-gray-600">Essere presenti su Airbnb (per il mercato USA) e Booking.com (per il mercato EU). Per le ville di lusso, considerare anche agenzie specializzate (es. Vrbo Premium, The Thinking Traveller) o un sito diretto con booking engine, per disintermediare le prenotazioni ad alto valore.</p>
+                    </div>
+                </li>
+                 <li class="flex items-start">
+                    <span class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-emerald-700 text-white font-bold rounded-full mr-4">5</span>
+                    <div class="bg-white p-5 rounded-lg shadow flex-1">
+                        <h3 class="text-lg font-semibold text-gray-800">Gestione Professionale (Tech + Servizi)</h3>
+                        <p class="text-gray-600">Sia in caso di acquisto che di gestione, il successo dipende dall'efficienza. Utilizzare un Channel Manager e un software di prezzi dinamici. Creare una rete locale (pulizie affidabili, manutentore, fornitori di esperienze) per garantire recensioni a 5 stelle.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+    </main>
+    
+    <footer class="bg-gray-800 text-gray-300 text-center p-6 mt-12">
+        <p>&copy; 2024 Analisi di Mercato. Report generato a solo scopo illustrativo e strategico.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const kpiData = {
+                labels: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
+                occupancy: [12, 15, 25, 45, 60, 75, 85, 82, 65, 50, 20, 18],
+                adr: [180, 185, 200, 220, 250, 310, 360, 355, 300, 240, 190, 195]
+            };
+
+            const typeData = {
+                labels: ['Villa / 3+ Camere', 'Trilocale (2 Camere)', 'Bilocale (1 Camera)', 'Stanze Private'],
+                data: [45, 35, 15, 5]
+            };
+            
+            const motivationData = {
+                labels: ['Enogastronomia / Cantine', 'Relax / Natura / Piscina', 'Cultura / Borghi Medievali', 'Sport (E-Bike, Hiking)', 'Eventi / Matrimoni'],
+                data: [40, 30, 15, 10, 5]
+            };
+            
+            const priceData = {
+                'bilo': {
+                    title: 'Bilocale (1 Camera)',
+                    adr: '150€ - 210€',
+                    occ: '~45%',
+                    notes: 'Ideale per coppie. Meno comune in zona, ma con buona domanda se di alta qualità. Soffre molto la bassa stagione. La vista e un piccolo spazio esterno sono fondamentali.'
+                },
+                'trilo': {
+                    title: 'Trilocale (2 Camere)',
+                    adr: '190€ - 280€',
+                    occ: '~50%',
+                    notes: 'Tipologia molto richiesta da coppie e piccole famiglie internazionali. La presenza di uno spazio esterno (giardino o terrazzo) e una piscina (anche condivisa) è un must-have che impatta direttamente sull\'ADR.'
+                },
+                'villa': {
+                    title: 'Villa / Quadrilocale (3+ Camere)',
+                    adr: '350€ - 650€+',
+                    occ: '~55% (ma più concentrata)',
+                    notes: 'L\'asset class regina del Chianti. Richiesta da gruppi e famiglie USA/Nord Europa. La piscina privata è obbligatoria. Il booking window è molto lungo (6-9 mesi). La gestione deve essere impeccabile.'
+                }
+            };
+            
+            function renderCharts() {
+                const seasonalityCtx = document.getElementById('seasonalityChart').getContext('2d');
+                new Chart(seasonalityCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: kpiData.labels,
+                        datasets: [{
+                            label: 'Occupazione (%)',
+                            data: kpiData.occupancy,
+                            backgroundColor: 'rgba(5, 150, 105, 0.2)',
+                            borderColor: 'rgba(5, 150, 105, 1)',
+                            borderWidth: 1,
+                            yAxisID: 'y',
+                        }, {
+                            label: 'ADR (€)',
+                            data: kpiData.adr,
+                            type: 'line',
+                            borderColor: 'rgba(217, 119, 6, 1)',
+                            backgroundColor: 'rgba(217, 119, 6, 0.1)',
+                            tension: 0.3,
+                            yAxisID: 'y1',
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                title: { display: true, text: 'Occupazione (%)' },
+                                max: 100,
+                                min: 0
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: { display: true, text: 'ADR (€)' },
+                                grid: {
+                                    drawOnChartArea: false, 
+                                },
+                            }
+                        },
+                        plugins: {
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                            }
+                        }
+                    }
+                });
+
+                const propertyTypeCtx = document.getElementById('propertyTypeChart').getContext('2d');
+                new Chart(propertyTypeCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: typeData.labels,
+                        datasets: [{
+                            label: 'Quota di Mercato',
+                            data: typeData.data,
+                            backgroundColor: [
+                                'rgba(4, 120, 87, 1)',
+                                'rgba(5, 150, 105, 0.7)',
+                                'rgba(110, 231, 183, 0.7)',
+                                'rgba(209, 213, 219, 0.7)'
+                            ],
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            }
+                        }
+                    }
+                });
+                
+                const motivationCtx = document.getElementById('motivationChart').getContext('2d');
+                new Chart(motivationCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: motivationData.labels,
+                        datasets: [{
+                            label: 'Driver (%)',
+                            data: motivationData.data,
+                            backgroundColor: 'rgba(5, 150, 105, 0.6)',
+                            borderColor: 'rgba(5, 150, 105, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+
+            function setupInteractivity() {
+                const btnBilo = document.getElementById('btn-bilo');
+                const btnTrilo = document.getElementById('btn-trilo');
+                const btnVilla = document.getElementById('btn-villa');
+                
+                const priceTitle = document.getElementById('price-title');
+                const priceAdr = document.getElementById('price-adr');
+                const priceOcc = document.getElementById('price-occ');
+                const priceNotes = document.getElementById('price-notes');
+                
+                const buttons = [btnBilo, btnTrilo, btnVilla];
+
+                function updatePriceInfo(type) {
+                    const data = priceData[type];
+                    if (!data) return;
+                    
+                    priceTitle.textContent = data.title;
+                    priceAdr.textContent = data.adr;
+                    priceOcc.textContent = data.occ;
+                    priceNotes.textContent = data.notes;
+                    
+                    buttons.forEach(btn => btn.classList.remove('interactive-btn-active'));
+                    
+                    if (type === 'bilo') btnBilo.classList.add('interactive-btn-active');
+                    if (type === 'trilo') btnTrilo.classList.add('interactive-btn-active');
+                    if (type === 'villa') btnVilla.classList.add('interactive-btn-active');
+                }
+
+                btnBilo.addEventListener('click', () => updatePriceInfo('bilo'));
+                btnTrilo.addEventListener('click', () => updatePriceInfo('trilo'));
+                btnVilla.addEventListener('click', () => updatePriceInfo('villa'));
+                
+                updatePriceInfo('trilo');
+            }
+            
+            function setupNav() {
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                navLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        if(targetElement) {
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    });
+                });
+            }
+
+            renderCharts();
+            setupInteractivity();
+            setupNav();
+        });
+    </script>
+</body>
+</html>
